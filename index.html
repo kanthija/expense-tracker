@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker by Kanthija Annamreddi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #1a1a2e;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #1a1a2e;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.15);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 1.2rem 3.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.25);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 3.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .login-card h2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .login-card p {
+            margin-bottom: 2.5rem;
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        .user-list {
+            margin-bottom: 2rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .delete-user {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .delete-user:hover {
+            background: #dc2626;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 15px;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .dashboard {
+            padding: 2rem 0;
+        }
+
+        .welcome {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+            text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .current-user-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .summary-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+        }
+
+        .summary-card h3 {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-card .amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .balance-card .amount { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .income-card .amount { color: #10b981; }
+        .expense-card .amount { color: #ef4444; }
+
+        .transaction-form {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .transaction-form h2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            font-weight: 800;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #1a1a2e;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .filters {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .filters h3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .chip {
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .chip:hover {
+            transform: scale(1.08);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .chip.active {
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .chip.food { border-color: #ef4444; }
+        .chip.food.active { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .chip.travel { border-color: #3b82f6; }
+        .chip.travel.active { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .chip.study { border-color: #8b5cf6; }
+        .chip.study.active { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+        .chip.fun { border-color: #ec4899; }
+        .chip.fun.active { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+        .chip.bills { border-color: #f59e0b; }
+        .chip.bills.active { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .chip.other { border-color: #6b7280; }
+        .chip.other.active { background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%); }
+
+        .transactions-list {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .transactions-list h2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            font-weight: 800;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+            animation: slideIn 0.3s ease-out;
+            transition: all 0.3s;
+        }
+
+        .transaction-item:hover {
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-category {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .transaction-amount {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .transaction-amount.income { color: #10b981; }
+        .transaction-amount.expense { color: #ef4444; }
+
+        .about-content {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 3.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+            max-width: 900px;
+            margin: 2rem auto;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-header h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .about-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .about-section h2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .about-section p {
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 0.8rem;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .export-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            margin-right: 1rem;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; }
+            .summary-cards { grid-template-columns: 1fr; }
+            .nav-content { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-brand">💰 Expense Tracker</div>
+            <div class="nav-links">
+                <a class="nav-link" onclick="showPage('home')">Home</a>
+                <a class="nav-link" onclick="showPage('dashboard')" id="dashboardLink" style="display:none;">Dashboard</a>
+                <a class="nav-link" onclick="showPage('about')">About</a>
+                <button class="export-btn" id="exportBtn" style="display:none;" onclick="exportUserData()">Export Data</button>
+                <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="homePage" class="page active">
+        <div class="hero">
+            <h1>Track Your Expenses Effortlessly</h1>
+            <p>A sleek, responsive, and user-friendly financial management tool</p>
+            <button class="cta-button" onclick="showPage('login')">Get Started</button>
+        </div>
+        
+        <div class="container">
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Live Summary</h3>
+                    <p>Instantly view your total balance, income, and expenses with stunning visual cards</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Multi-User Support</h3>
+                    <p>Each user has their own separate transaction history and data</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Smart Filters</h3>
+                    <p>Search and filter transactions by category, date range, and keywords</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>All data stored locally in your browser - no sign-ups, no backend</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Responsive Design</h3>
+                    <p>Beautiful interface that works seamlessly on all devices</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Export Data</h3>
+                    <p>Download your transaction history as JSON for backup and analysis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginPage" class="page">
+        <div class="login-container">
+            <div class="login-card">
+                <h2>Welcome! 👋</h2>
+                <p>Select existing user or create a new one</p>
+                
+                <div class="user-list" id="userList"></div>
+                
+                <div style="text-align: center; margin-bottom: 1.5rem; color: #999;">OR</div>
+                
+                <div class="input-group">
+                    <input type="text" id="userName" placeholder="Enter new username" />
+                </div>
+                <button class="btn btn-primary" onclick="login()" style="width: 100%;">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardPage" class="page">
+        <div class="container">
+            <div class="welcome">
+                <div class="current-user-badge" id="welcomeMsg"></div>
+            </div>
+            
+            <div class="summary-cards">
+                <div class="summary-card balance-card">
+                    <h3>Total Balance</h3>
+                    <div class="amount" id="totalBalance">₹0</div>
+                </div>
+                <div class="summary-card income-card">
+                    <h3>Total Income</h3>
+                    <div class="amount" id="totalIncome">₹0</div>
+                </div>
+                <div class="summary-card expense-card">
+                    <h3>Total Expenses</h3>
+                    <div class="amount" id="totalExpense">₹0</div>
+                </div>
+            </div>
+
+            <div class="transaction-form">
+                <h2>Add Transaction</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="transactionType">
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount (₹)</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" />
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Study">Study</option>
+                            <option value="Fun">Fun</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="transactionDate" />
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label>Note</label>
+                    <textarea id="note" rows="2" placeholder="Add a note..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="addTransaction()">Add Transaction</button>
+            </div>
+
+            <div class="filters">
+                <h3>Filters</h3>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label>Search</label>
+                        <input type="text" id="searchInput" placeholder="Search transactions..." oninput="filterTransactions()" />
+                    </div>
+                    <div class="form-group">
+                        <label>From Date</label>
+                        <input type="date" id="fromDate" onchange="filterTransactions()" />
+                    </div>
+                    <div class="form-group">
+                        <label>To Date</label>
+                        <input type="date" id="toDate" onchange="filterTransactions()" />
+                    </div>
+                </div>
+                <div class="category-chips">
+                    <div class="chip food" onclick="toggleCategoryFilter('Food', this)">Food</div>
+                    <div class="chip travel" onclick="toggleCategoryFilter('Travel', this)">Travel</div>
+                    <div class="chip study" onclick="toggleCategoryFilter('Study', this)">Study</div>
+                    <div class="chip fun" onclick="toggleCategoryFilter('Fun', this)">Fun</div>
+                    <div class="chip bills" onclick="toggleCategoryFilter('Bills', this)">Bills</div>
+                    <div class="chip other" onclick="toggleCategoryFilter('Other', this)">Other</div>
+                </div>
+            </div>
+            </div>
+            </div>
+            
+            
+            <div id="aboutPage" class="page">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-header">
+        <h1>About Expense Tracker</h1>
+        <p>Smart, simple, and secure financial management for everyone 💰</p>
+      </div>
+
+      <div class="about-section">
+        <h2>Our Mission</h2>
+        <p>
+          Expense Tracker by <strong>Kanthija Annamreddi</strong> helps you take full control of your personal finances.
+          We believe managing money should be effortless and fun, not stressful.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h2>How It Works</h2>
+        <p>This app securely stores your data using <strong>localStorage</strong> — so your information never leaves your device.</p>
+        <ul style="margin-left: 1.2rem; line-height: 1.8;">
+          <li>👥 Create and manage multiple users</li>
+          <li>💸 Track income and expenses easily</li>
+          <li>🔍 Filter, search, and view transaction summaries</li>
+          <li>💾 Export your data anytime</li>
+        </ul>
+      </div>
+
+      <div class="about-section">
+        <h2>Why Privacy Matters</h2>
+        <p>No login, no cloud, no data collection — all your records stay safely stored locally in your browser.</p>
+      </div>
+
+      <div class="about-section">
+        <h2>Developer Info</h2>
+        <p>
+          Designed and developed by <strong>Kanthija Annamreddi</strong> 👩‍💻<br>
+          A passion project to explore front-end development, localStorage, and UI design.
+        </p>
+      </div>
+
+      <div style="text-align:center; margin-top:3rem;">
+        <button class="btn btn-primary" onclick="showPage('home')">← Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Then your JS starts BELOW this -->
+<script>
+
+            
+            
+/* ---------- Simple SPA Router ---------- */
+function showPage(name) {
+  // pages are named: homePage, loginPage, dashboardPage, aboutPage
+  const targetId = name + "Page";
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById(targetId);
+  if (target) {
+    target.classList.add("active");
+  } else {
+    console.warn("Page not found:", targetId);
+    alert("Page not found: " + name);
+  }
+  // Toggle navbar buttons based on auth state
+  const user = getCurrentUser();
+  document.getElementById("dashboardLink").style.display = user ? "inline-block" : "none";
+  document.getElementById("logoutBtn").style.display = user ? "inline-block" : "none";
+  document.getElementById("exportBtn").style.display = user ? "inline-block" : "none";
+}
+
+/* ---------- LocalStorage Helpers ---------- */
+const KEY_USERS = "et_users";
+const KEY_CURRENT = "et_currentUser";
+const TXN_PREFIX = "et_txns_";
+
+function getUsers() {
+  return JSON.parse(localStorage.getItem(KEY_USERS) || "[]");
+}
+function setUsers(list) {
+  localStorage.setItem(KEY_USERS, JSON.stringify(list));
+}
+function getCurrentUser() {
+  return localStorage.getItem(KEY_CURRENT) || null;
+}
+function setCurrentUser(name) {
+  if (name) localStorage.setItem(KEY_CURRENT, name);
+  else localStorage.removeItem(KEY_CURRENT);
+}
+function txKey(user) { return TXN_PREFIX + user; }
+function getTxns(user) {
+  return JSON.parse(localStorage.getItem(txKey(user)) || "[]");
+}
+function setTxns(user, list) {
+  localStorage.setItem(txKey(user), JSON.stringify(list));
+}
+
+/* ---------- Auth / Users ---------- */
+function renderUserList() {
+  const box = document.getElementById("userList");
+  if (!box) return;
+  const users = getUsers();
+  if (users.length === 0) {
+    box.innerHTML = `<div style="color:#666">No users yet. Create one below.</div>`;
+    return;
+  }
+  box.innerHTML = "";
+  users.forEach(u => {
+    const row = document.createElement("div");
+    row.className = "user-item";
+    row.innerHTML = `
+      <span>${u}</span>
+      <div>
+        <button class="btn btn-secondary" onclick="selectUser('${u}')">Use</button>
+        <button class="delete-user" onclick="deleteUser('${u}')">Delete</button>
+      </div>`;
+    box.appendChild(row);
+  });
+}
+
+function selectUser(name) {
+  setCurrentUser(name);
+  document.getElementById("welcomeMsg").textContent = "Welcome : " + name;
+  showPage("dashboard");
+  refreshDashboard();
+}
+
+function login() {
+  const input = document.getElementById("userName");
+  const name = (input?.value || "").trim();
+  if (!name) { alert("Please enter a username"); return; }
+  const users = getUsers();
+  if (!users.includes(name)) {
+    users.push(name);
+    setUsers(users);
+  }
+  input.value = "";
+  selectUser(name);
+}
+
+function deleteUser(name) {
+  if (!confirm(`Delete user "${name}" and all their data?`)) return;
+  const users = getUsers().filter(u => u !== name);
+  setUsers(users);
+  localStorage.removeItem(txKey(name));
+  if (getCurrentUser() === name) setCurrentUser(null);
+  renderUserList();
+  showPage("login"); // back to login if they deleted current user
+}
+
+function logout() {
+  setCurrentUser(null);
+  showPage("home");
+}
+
+/* ---------- Transactions ---------- */
+function addTransaction() {
+  const user = getCurrentUser();
+  if (!user) { alert("Please login first."); showPage("login"); return; }
+
+  const type = document.getElementById("transactionType").value;
+  const amount = parseFloat(document.getElementById("amount").value || "0");
+  const category = document.getElementById("category").value;
+  const date = document.getElementById("transactionDate").value || new Date().toISOString().slice(0,10);
+  const note = document.getElementById("note").value.trim();
+
+  if (!amount || amount <= 0) { alert("Enter a valid amount"); return; }
+
+  const txns = getTxns(user);
+  txns.push({
+    id: Date.now(),
+    type, amount, category, date, note
+  });
+  setTxns(user, txns);
+
+  // reset basic inputs
+  document.getElementById("amount").value = "";
+  document.getElementById("note").value = "";
+
+  refreshDashboard();
+}
+
+function deleteTxn(id) {
+  const user = getCurrentUser();
+  const txns = getTxns(user).filter(t => t.id !== id);
+  setTxns(user, txns);
+  refreshDashboard();
+}
+
+function editTxn(id) {
+  const user = getCurrentUser();
+  const txns = getTxns(user);
+  const t = txns.find(x => x.id === id);
+  if (!t) return;
+  const newAmount = parseFloat(prompt("New amount (₹):", t.amount));
+  if (!newAmount || newAmount <= 0) return;
+  t.amount = newAmount;
+  const newNote = prompt("New note:", t.note || "") ?? t.note;
+  t.note = newNote;
+  setTxns(user, txns);
+  refreshDashboard();
+}
+
+/* ---------- Filters ---------- */
+let selectedCategories = new Set();
+
+function toggleCategoryFilter(cat, el) {
+  if (selectedCategories.has(cat)) {
+    selectedCategories.delete(cat);
+    el.classList.remove("active");
+  } else {
+    selectedCategories.add(cat);
+    el.classList.add("active");
+  }
+  filterTransactions();
+}
+
+function filterTransactions() {
+  refreshDashboard(); // we apply filters in render
+}
+
+/* ---------- Render / Summary ---------- */
+function refreshDashboard() {
+  const user = getCurrentUser();
+  if (!user) return;
+  document.getElementById("welcomeMsg").textContent = "Welcome " + user;
+
+  const search = (document.getElementById("searchInput")?.value || "").toLowerCase();
+  const from = document.getElementById("fromDate")?.value || null;
+  const to = document.getElementById("toDate")?.value || null;
+
+  let txns = getTxns(user);
+
+  // Apply filters
+  txns = txns.filter(t => {
+    const matchSearch = !search || (t.note || "").toLowerCase().includes(search);
+    const matchCat = selectedCategories.size === 0 || selectedCategories.has(t.category);
+    const d = t.date || "";
+    const matchFrom = !from || d >= from;
+    const matchTo = !to || d <= to;
+    return matchSearch && matchCat && matchFrom && matchTo;
+  });
+
+  // Update summary
+  const totalIncome = txns.filter(t => t.type === "income").reduce((s,t)=>s+t.amount,0);
+  const totalExpense = txns.filter(t => t.type === "expense").reduce((s,t)=>s+t.amount,0);
+  const balance = totalIncome - totalExpense;
+
+  const fmt = n => "₹" + (Math.round(n * 100) / 100).toLocaleString("en-IN");
+
+  document.getElementById("totalIncome").textContent = fmt(totalIncome);
+  document.getElementById("totalExpense").textContent = fmt(totalExpense);
+  document.getElementById("totalBalance").textContent = fmt(balance);
+
+  // Render list
+  renderTransactions(txns);
+}
+
+function renderTransactions(list) {
+  let wrap = document.getElementById("transactionsWrap");
+  if (!wrap) {
+    // create container if missing
+    const container = document.querySelector("#dashboardPage .container");
+    const block = document.createElement("div");
+    block.className = "transactions-list";
+    block.innerHTML = `
+      <h2>Transactions</h2>
+      <div id="transactionsWrap"></div>
+    `;
+    container.appendChild(block);
+    wrap = document.getElementById("transactionsWrap");
+  }
+  if (list.length === 0) {
+    wrap.innerHTML = `<div style="color:#666">No transactions yet.</div>`;
+    return;
+  }
+  wrap.innerHTML = list
+    .sort((a,b)=>b.id-a.id)
+    .map(t => `
+      <div class="transaction-item">
+        <div class="transaction-info">
+          <div class="transaction-category" style="background:#f3f4f6">${t.category} • ${t.date}</div>
+          <div>${t.note ? t.note.replace(/</g,"&lt;") : ""}</div>
+        </div>
+        <div class="transaction-amount ${t.type === "income" ? "income":"expense"}">
+          ${t.type === "income" ? "+" : "-"}₹${(Math.round(t.amount*100)/100).toLocaleString("en-IN")}
+        </div>
+        <div style="display:flex; gap:.5rem;">
+          <button class="btn btn-secondary" onclick="editTxn(${t.id})">Edit</button>
+          <button class="delete-user" onclick="deleteTxn(${t.id})">Delete</button>
+        </div>
+      </div>
+    `).join("");
+}
+
+/* ---------- Export ---------- */
+function exportUserData() {
+  const user = getCurrentUser();
+  if (!user) { alert("Login first"); return; }
+  const data = {
+    user,
+    transactions: getTxns(user)
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `expense-tracker-${user}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- Boot ---------- */
+window.addEventListener("DOMContentLoaded", () => {
+  // if there is no About page in your HTML, create a simple one to avoid missing-page alerts
+ 
+
+  // restore session
+  const user = getCurrentUser();
+  if (user) {
+    document.getElementById("welcomeMsg").textContent = "welcome : " + user;
+    document.getElementById("dashboardLink").style.display = "inline-block";
+    document.getElementById("logoutBtn").style.display = "inline-block";
+    document.getElementById("exportBtn").style.display = "inline-block";
+    showPage("dashboard");
+    refreshDashboard();
+  } else {
+    showPage("home");
+  }
+});
+</script>
+</body>
+</html>
